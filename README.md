@@ -1,6 +1,6 @@
-# Python Mastery Through Micro Projects
+# Python AI intregation Projects
 
-This repo contains beginner-friendly Python projects built during the [webinar](https://interactivecares.com/events/micro-projects-python-mastery), in the following learning order:
+This repo contains beginner-friendly Python with following learning order:
 
 1. `01_cli_expense_tracker.py` — Command-line interface (CLI) expense tracker
 2. `02_fastapi_expense_tracker.py` — FastAPI expense tracker (in-memory)
@@ -24,6 +24,48 @@ All examples keep the code simple and well-commented for learners. Expenses are 
    ```bash
    pip install -r requirements.txt
    ```
+
+## Running with Docker
+
+This project is configured to run with Docker. You can build and run the services using `docker-compose`.
+
+1. **Build the images:**
+
+   ```bash
+   docker-compose build
+   ```
+
+2. **Run the services:**
+
+   - To run the FastAPI application:
+
+     ```bash
+     docker-compose up fastapi
+     ```
+
+     The application will be available at [http://localhost:8000/docs](http://localhost:8000/docs).
+
+   - To run the Streamlit application:
+
+     ```bash
+     docker-compose up streamlit
+     ```
+
+     The application will be available at [http://localhost:8501](http://localhost:8501).
+
+   - To run the LLM Parser application:
+
+     ```bash
+     docker-compose up llm_parser
+     ```
+
+     The application will be available at [http://localhost:8502](http://localhost:8502).
+
+   - To run the CLI application:
+  
+     ```bash
+     docker-compose run --rm fastapi python 01_cli_expense_tracker.py view
+     ```
 
 ## Run each project
 
@@ -94,7 +136,7 @@ streamlit run 03_streamlit_expense_tracker.py
 
 - CLI
 
-  - argparse: [`https://docs.python.org/3/library/argparse.html`](https://docs.python.org/3/library/argparse.html)
+  - argparse: [`https://docs..python.org/3/library/argparse.html`](https://docs.python.org/3/library/argparse.html)
   - csv module: [`https://docs.python.org/3/library/csv.html`](https://docs.python.org/3/library/csv.html)
 
 - FastAPI
@@ -112,14 +154,6 @@ streamlit run 03_streamlit_expense_tracker.py
   - Gemini Python API: [`https://ai.google.dev/gemini-api/docs`](https://ai.google.dev/gemini-api/docs)
   - JSON in Python: [`https://docs.python.org/3/library/json.html`](https://docs.python.org/3/library/json.html)
 
-If you need any resource that isn’t listed here, tell me which topic and I’ll add it.
-
-## General Python Learning Resources
-
-- Interactive Cares: [`https://interactivecares.com/course/python-programming`](https://interactivecares.com/course/python-programming)
-- Hukush-Pakush: [`https://hukush-pakush.com/`](https://hukush-pakush.com/)
-- Automate the Boring Stuff (free to read online): [`https://automatetheboringstuff.com/`](https://automatetheboringstuff.com/)
-- freeCodeCamp Python Course: [`https://www.freecodecamp.org/learn/scientific-computing-with-python/`](https://www.freecodecamp.org/learn/scientific-computing-with-python/)
 
 ## Notes
 

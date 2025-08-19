@@ -52,6 +52,23 @@ services:
     networks:
       - ai_integration_practice
 
+  ai_agent:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ai_integration_practice_ai_agent
+    restart: unless-stopped
+    working_dir: /var/www
+    volumes:
+      - .:/var/www
+    env_file:
+      - .env
+    ports:
+      - "8503:8503"
+    command: streamlit run ai_agent.py --server.port 8503 --server.address 0.0.0.0
+    networks:
+      - ai_integration_practice
+
 networks:
   ai_integration_practice:
     driver: bridge

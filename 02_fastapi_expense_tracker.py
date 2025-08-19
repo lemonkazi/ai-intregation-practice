@@ -19,7 +19,7 @@ Helpful docs:
 """
 
 from typing import List
-from fastapi import FastAPI
+from fastapi import FastAPI, RedirectResponse
 from pydantic import BaseModel, Field
 
 
@@ -40,10 +40,10 @@ class Expense(BaseModel):
 expenses: List[Expense] = []
 
 
-@app.get("/", summary="Health/Welcome")
-def hello() -> dict:
-    """Welcome route for quick testing."""
-    return {"message": "Welcome to Expense Tracker API"}
+@app.get("/", summary="Health/Welcome", include_in_schema=False)
+def hello() -> RedirectResponse:
+    """Redirect to interactive API documentation"""
+    return RedirectResponse(url="/docs")
 
 
 @app.post("/add", response_model=Expense, summary="Add an expense")

@@ -65,7 +65,7 @@ services:
       - .env
     ports:
       - "8503:8503"
-    command: streamlit run ai_agent.py --server.port 8503 --server.address 0.0.0.0
+    command: streamlit run writing_assistant.py --server.port 8503 --server.address 0.0.0.0
     networks:
       - ai_integration_practice
 
